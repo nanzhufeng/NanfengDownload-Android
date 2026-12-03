@@ -68,8 +68,8 @@ android {
         applicationId = "com.nanzhufeng.videodownloader"
         minSdk = 29
         targetSdk = 35
-        versionCode = 10363
-        versionName = "1.2.163"
+        versionCode = 10364
+        versionName = "1.2.164"
         buildConfigField("String", "BUILD_TIMESTAMP", "\"$aboutBuildTimestamp\"")
         testApplicationId = "com.nanzhufeng.videodownloader.codextest"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

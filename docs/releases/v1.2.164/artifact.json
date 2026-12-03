@@ -1,0 +1,21 @@
+{
+  "version": "1.2.164",
+  "versionCode": 10364,
+  "bytes": 57754755,
+  "sha256": "2998587697b2dfbf9379e1061d1aad8eb6f2ce7667a69a7047b1173f3da9fc5a",
+  "certificateSha256": "c4fb47e276b5a9381e5362e8d176ccb9e171a034f513c9d811d47a53640f4547",
+  "filename": "南枫下载-Android-v1.2.164.apk",
+  "productionSourcesSha256": "b21976f2112a48178c5b430ae95d172f546bad4ab4f3123641b35010659cb942",
+  "releaseJvm": {
+    "tests": 516,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "releaseLint": {
+    "Warning": 45,
+    "Information": 3
+  },
+  "strictDependencies": false,
+  "previousFrozenApksVerified": 8
+}

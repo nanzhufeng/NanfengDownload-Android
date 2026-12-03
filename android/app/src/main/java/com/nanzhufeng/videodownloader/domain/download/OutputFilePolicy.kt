@@ -4,6 +4,9 @@ import com.nanzhufeng.videodownloader.core.model.DownloadPlatform
 import com.nanzhufeng.videodownloader.core.model.MediaItem
 import com.nanzhufeng.videodownloader.core.model.ResolutionPreset
 import com.nanzhufeng.videodownloader.data.settings.FileNameRule
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
 
 class OutputFilePolicy {
     fun relativePath(
@@ -11,6 +14,14 @@ class OutputFilePolicy {
         resolution: ResolutionPreset,
         fileNameRule: FileNameRule = FileNameRule.DATE_AND_TITLE,
         mimeType: String? = null,
+    ): String = relativePath(media, resolution, fileNameRule, mimeType, normalizeDate(media.publishDate))
+
+    private fun relativePath(
+        media: MediaItem,
+        resolution: ResolutionPreset,
+        fileNameRule: FileNameRule,
+        mimeType: String?,
+        publishDate: String?,
     ): String {
         val extension = when {
             resolution == ResolutionPreset.AUDIO_MP3 -> "mp3"
@@ -28,24 +39,43 @@ class OutputFilePolicy {
         }
         val creator = sanitize(media.creator.ifBlank { "未知作者" })
         val title = sanitize(media.title.ifBlank { "未知标题" })
-        val publishDate = normalizeDate(media.publishDate)
         val root = if (resolution == ResolutionPreset.AUDIO_MP3) "Music" else "Movies"
         val baseName = when (fileNameRule) {
-            FileNameRule.DATE_AND_TITLE -> "$publishDate $title"
+            FileNameRule.DATE_AND_TITLE -> publishDate?.let { "$it $title" } ?: title
             FileNameRule.TITLE_ONLY -> title
             FileNameRule.CREATOR_AND_TITLE -> "$creator $title"
         }
         return "$root/南烛枫视频下载器/$platform/$creator/$baseName.$extension"
     }
 
-    fun existingPaths(
+    internal fun existingPathGroups(
         media: MediaItem,
         resolution: ResolutionPreset,
         fileNameRule: FileNameRule = FileNameRule.DATE_AND_TITLE,
-    ): List<String> = buildList {
-        add(relativePath(media, resolution, fileNameRule))
-        if (resolution != ResolutionPreset.AUDIO_MP3) {
-            add(relativePath(media, resolution, fileNameRule, mimeType = "video/webm"))
+        segmentCount: Int = 1,
+    ): List<List<String>> {
+        val date = normalizeDate(media.publishDate)
+        // Search the previous name when recovering a known download whose stored URI is gone.
+        val dates = if (fileNameRule == FileNameRule.DATE_AND_TITLE) {
+            listOf(legacyDatePrefix(media.publishDate), date).distinct()
+        } else listOf(date)
+        val mimeTypes = if (segmentCount == 1 && resolution != ResolutionPreset.AUDIO_MP3) {
+            listOf(null, "video/webm")
+        } else listOf(null)
+        return dates.flatMap { prefix ->
+            mimeTypes.map { mimeType ->
+                splitPaths(relativePath(media, resolution, fileNameRule, mimeType, prefix), segmentCount)
+            }
+        }
+    }
+
+    internal fun splitPaths(base: String, requestedSegmentCount: Int): List<String> {
+        val segmentCount = requestedSegmentCount.coerceIn(1, MAX_MEDIA_SEGMENTS)
+        if (segmentCount == 1) return listOf(base)
+        val extension = base.substringAfterLast('.', "")
+        val withoutExtension = if (extension.isBlank()) base else base.removeSuffix(".$extension")
+        return (1..segmentCount).map { index ->
+            "$withoutExtension（第${index.toString().padStart(2, '0')}段，共${segmentCount}段）.$extension"
         }
     }
 
@@ -60,7 +90,21 @@ class OutputFilePolicy {
         return path.substringBeforeLast('/')
     }
 
-    private fun normalizeDate(value: String): String {
+    private fun normalizeDate(value: String): String? {
+        val date = value.trim()
+        val formatter = when {
+            BASIC_DATE.matches(date) -> DateTimeFormatter.BASIC_ISO_DATE
+            DASHED_DATE.matches(date) -> DateTimeFormatter.ISO_LOCAL_DATE
+            else -> return null
+        }
+        return try {
+            LocalDate.parse(date, formatter).takeIf { it.year > 0 }?.toString()
+        } catch (_: DateTimeParseException) {
+            null
+        }
+    }
+
+    private fun legacyDatePrefix(value: String): String {
         val digits = value.filter(Char::isDigit)
         return if (digits.length >= 8) {
             "${digits.substring(0, 4)}-${digits.substring(4, 6)}-${digits.substring(6, 8)}"
@@ -80,6 +124,9 @@ class OutputFilePolicy {
     private companion object {
         val INVALID_PATH_CHARS = Regex("[\\\\/:*?\"<>|]")
         val WHITESPACE = Regex("\\s+")
+        val BASIC_DATE = Regex("[0-9]{8}")
+        val DASHED_DATE = Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}")
         const val MAX_SEGMENT_LENGTH = 120
+        const val MAX_MEDIA_SEGMENTS = 20
     }
 }

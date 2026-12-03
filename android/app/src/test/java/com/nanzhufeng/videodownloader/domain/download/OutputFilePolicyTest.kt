@@ -12,6 +12,31 @@ class OutputFilePolicyTest {
     private val policy = OutputFilePolicy()
 
     @Test
+    fun missingOrInvalidPublicationDateUsesTitleWithoutInventingADate() {
+        for (date in listOf("", "未知日期", "20260230", "2026-11", "1700000000")) {
+            val item = media(DownloadPlatform.DOUYIN, publishDate = date, title = "一段访谈")
+            assertEquals("一段访谈.mp4", policy.displayName(item, ResolutionPreset.BEST))
+        }
+    }
+
+    @Test
+    fun legacyAndNewNamesRemainRecoverableWithoutMixingAudioParts() {
+        val item = media(DownloadPlatform.DOUYIN, publishDate = "", title = "访谈")
+        assertEquals(
+            listOf("未知日期 访谈.mp4", "未知日期 访谈.webm", "访谈.mp4", "访谈.webm"),
+            policy.existingPathGroups(item, ResolutionPreset.BEST).map { it.single().substringAfterLast('/') },
+        )
+        assertEquals(
+            listOf(
+                listOf("未知日期 访谈（第01段，共2段）.mp3", "未知日期 访谈（第02段，共2段）.mp3"),
+                listOf("访谈（第01段，共2段）.mp3", "访谈（第02段，共2段）.mp3"),
+            ),
+            policy.existingPathGroups(item, ResolutionPreset.AUDIO_MP3, FileNameRule.DATE_AND_TITLE, 2)
+                .map { group -> group.map { it.substringAfterLast('/') } },
+        )
+    }
+
+    @Test
     fun videoPathUsesPlatformCreatorAndPublishedDate() {
         val output = policy.relativePath(
             media(
@@ -67,10 +92,10 @@ class OutputFilePolicyTest {
         val webm = policy.relativePath(item, ResolutionPreset.UP_TO_720P, mimeType = "video/webm")
 
         assertEquals("Movies/南烛枫视频下载器/其他网站/example.test/作者/2026-07-16 网页视频.webm", webm)
-        assertEquals(listOf(mp4, webm), policy.existingPaths(item, ResolutionPreset.UP_TO_720P))
+        assertEquals(listOf(listOf(mp4), listOf(webm)), policy.existingPathGroups(item, ResolutionPreset.UP_TO_720P))
         assertEquals(
-            listOf(policy.relativePath(item, ResolutionPreset.AUDIO_MP3)),
-            policy.existingPaths(item, ResolutionPreset.AUDIO_MP3),
+            listOf(listOf(policy.relativePath(item, ResolutionPreset.AUDIO_MP3))),
+            policy.existingPathGroups(item, ResolutionPreset.AUDIO_MP3),
         )
     }
 

@@ -38,10 +38,7 @@ class MediaStoreOutputStore(
         fileNameRule: FileNameRule,
         audioSegmentCount: Int,
     ): StoredMedia? = outputMutex.withLock { withContext(Dispatchers.IO) {
-        val paths = outputPaths(media, resolution, fileNameRule, audioSegmentCount)
-        val pathOptions = if (audioSegmentCount == 1) {
-            policy.existingPaths(media, resolution, fileNameRule).map(::listOf)
-        } else listOf(paths)
+        val pathOptions = policy.existingPathGroups(media, resolution, fileNameRule, audioSegmentCount)
         if (saveTreeUri != null) {
             for (candidate in pathOptions) {
                 val stored = candidate.mapNotNull { relativePath ->
@@ -438,13 +435,7 @@ class MediaStoreOutputStore(
                 }
             }
         }
-        val segmentCount = requestedSegmentCount.coerceIn(1, MAX_MEDIA_SEGMENTS)
-        if (segmentCount == 1) return listOf(base)
-        val extension = base.substringAfterLast('.', "")
-        val withoutExtension = if (extension.isBlank()) base else base.removeSuffix(".$extension")
-        return (1..segmentCount).map { index ->
-            "$withoutExtension（第${index.toString().padStart(2, '0')}段，共${segmentCount}段）.$extension"
-        }
+        return policy.splitPaths(base, requestedSegmentCount)
     }
 
     private fun List<StoredMedia>.aggregate(): StoredMedia {
@@ -475,7 +466,6 @@ class MediaStoreOutputStore(
 
     private companion object {
         const val MIN_MP3_BYTES = 1024L
-        const val MAX_MEDIA_SEGMENTS = 20
         const val MAX_COPY_INDEX = 10_000
         const val COPY_BUFFER_BYTES = 1024 * 1024
     }

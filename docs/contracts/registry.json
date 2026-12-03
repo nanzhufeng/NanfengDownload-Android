@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewedAt": "2026-11-01",
+  "reviewedAt": "2026-11-16",
   "index": "docs/contracts/README.md",
   "contracts": [
     {
@@ -45,7 +45,8 @@
         "android/app/src/main/java/com/nanzhufeng/videodownloader/data/settings/SettingsRepository.kt": "e8661bc42babd8ea8d4576bca9ed68c7691ba0048d44f1c6eef3eecbd42911c1",
         "android/app/src/main/java/com/nanzhufeng/videodownloader/domain/download/DownloadEngine.kt": "5e2acd7ea80227a30d108e598634a3bf8017078806076c277c658227080fe9e5",
         "android/app/src/main/java/com/nanzhufeng/videodownloader/domain/download/DownloadTaskRunner.kt": "0a4be7df6ae4108cc5115edc2aaad5754ef65ba1ce2cb931bd37685276ce7d0f",
-        "android/app/src/main/java/com/nanzhufeng/videodownloader/domain/download/MediaStoreOutputStore.kt": "a9e0284f530630954aa312596aa45cd023f16e7b9bdf4c6f3bd0e25c4f43f385",
+        "android/app/src/main/java/com/nanzhufeng/videodownloader/domain/download/MediaStoreOutputStore.kt": "7baf19266da8e0a06f81cdd91773df899d099b52a192ac354efe1268820406a8",
+        "android/app/src/main/java/com/nanzhufeng/videodownloader/domain/download/OutputFilePolicy.kt": "1e9b065fad86c77851844e0e1d5cc81a1eed47234ff7498bcd97d127d462fa36",
         "android/app/src/main/java/com/nanzhufeng/videodownloader/data/database/entity/Entities.kt": "77cb4436e3bc57e0c5e703f5ced860cca54a3661b533431b87c9ca261a794760",
         "android/app/src/main/java/com/nanzhufeng/videodownloader/data/repository/DownloadRepository.kt": "855ecd481ee46d17c323146165244124968e2f6b22d3327bc9261bfb22f9cf9c",
         "android/app/schemas/com.nanzhufeng.videodownloader.data.database.NanzhufengDatabase/11.json": "b410fbd2d9a2d775d1af6d21557cad47586532ee2f5c3da54617eeab6f041106",
@@ -69,6 +70,7 @@
         "android/app/src/main/java/com/nanzhufeng/videodownloader/domain/history/LocalDocumentScan.kt": "727795e801ab47dce31ed1777c9a429c82afb01cabc3b66ca76421698a55ed23"
       },
       "evidence": [
+        "docs/verification/2026-11-16-output-publish-date.md",
         "docs/verification/2026-10-09-sakura-remux-identity-and-stop-closure.md",
         "docs/verification/2026-10-13-remove-settings-feature-review.md",
         "docs/verification/2026-10-16-video-preview-black-frames.md",
@@ -180,7 +182,7 @@
       "concept": "验证与正式交付",
       "document": "docs/release-and-verification.md",
       "sources": {
-        "android/app/build.gradle.kts": "5ba934eb945c7fe2be30a48832024ca0407f710ad89a37d4bfc7091600def56d",
+        "android/app/build.gradle.kts": "fe3bab842a6d97dfcda75e7a06df3c6c2d712d16d010c193a99073263bbacd51",
         "android/app/proguard-rules.pro": "db71f9dd4cb8d309243df5c703770fe244a6c37f4ebd69a4ccf517d617d91113",
         "android/app/src/main/AndroidManifest.xml": "8cce822e89706440eddd9a7700246b2ce915332354feb9185a9b140180e51c2e",
         "tools/verify_frozen_release.py": "70e86ed0b7272913ba6709a2b7415d9dd301e8270129b98d37afe4b4433fce43",
@@ -209,7 +211,7 @@
   "reviewBaseline": {
     "productionCommit": "0bd6a6de7dbea91d81c659b448878a864f4ecf37",
     "checkoutHead": "0bd6a6de7dbea91d81c659b448878a864f4ecf37",
-    "scope": "163 formal publication; 493 frozen production sources verified against production commit, Debug/Release 514 each and lint rerun; exact APK published and anonymous download byte match; current README previews read back; ColorOS business acceptance remains unverified"
+    "scope": "163 formal publication; 493 frozen production sources verified against production commit, Debug/Release 514 each and lint rerun; exact APK published and anonymous download byte match; current README previews read back; ColorOS business acceptance remains unverified. 2026-11-16 incremental WORKTREE review at ee15cd02469a682de2a215b26ae1f360cc25203a: publish date filename and legacy recovery, 164 version/packaging and authorized overlay"
   },
   "auditEvidence": [
     "docs/verification/2026-10-12-contract-consistency-audit.md",

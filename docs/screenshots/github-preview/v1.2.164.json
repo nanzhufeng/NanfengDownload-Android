@@ -1,0 +1,37 @@
+{
+  "version": "1.2.164",
+  "versionCode": 10364,
+  "apkSha256": "2998587697b2dfbf9379e1061d1aad8eb6f2ce7667a69a7047b1173f3da9fc5a",
+  "productionSourcesSha256": "b21976f2112a48178c5b430ae95d172f546bad4ab4f3123641b35010659cb942",
+  "fontScale": 1.0,
+  "content": "Isolated API35 emulator, exact frozen release APK; normal launch, local synthetic video read/download/history/settings. Missing publish date produced a.mp4. No private accounts or media.",
+  "screenshots": [
+    {
+      "path": "docs/screenshots/github-preview/home-v1.2.164.png",
+      "sha256": "16e60524259cf8f005ea6411f5805e9decd7eb05c9d97ad097f91eb29c76787b",
+      "width": 1080,
+      "height": 2400,
+      "densityDpi": 420,
+      "capturedDate": "2026-12-03",
+      "device": "NFDownload164Publish_20261203"
+    },
+    {
+      "path": "docs/screenshots/github-preview/history-v1.2.164.png",
+      "sha256": "d5bcf4a9bd3016cf4b440e195c53327dc8a9b0bf610cc41944c7841df0fc52db",
+      "width": 1080,
+      "height": 2400,
+      "densityDpi": 420,
+      "capturedDate": "2026-12-03",
+      "device": "NFDownload164Publish_20261203"
+    },
+    {
+      "path": "docs/screenshots/github-preview/settings-v1.2.164.png",
+      "sha256": "4f1d643f8a8a6e099e1dd74a7c231d2962192140e8d1b6daaa9bfa1c5ba5e52d",
+      "width": 1080,
+      "height": 2400,
+      "densityDpi": 420,
+      "capturedDate": "2026-12-03",
+      "device": "NFDownload164Publish_20261203"
+    }
+  ]
+}
