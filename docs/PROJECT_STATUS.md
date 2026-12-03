@@ -6,15 +6,15 @@
 
 - Last verified: 2026-12-03 +08:00。1.2.164/10364冻结包与493项生产清单一致，Debug/Release各516项复跑通过。初次Release取消耗时用例292ms失败及复测经过见[本轮交付记录](verification/2026-12-03-release-164.md)。
 - Verified branch: main
-- Code baseline: ee15cd02469a682de2a215b26ae1f360cc25203a，验证范围WORKTREE，生产集合摘要b21976f2112a48178c5b430ae95d172f546bad4ab4f3123641b35010659cb942。
+- Code baseline: ddfb56808a4a4ba22f7e320fc8b7f6ba14150c47，493项生产集合与冻结WORKTREE逐项一致，生产集合摘要b21976f2112a48178c5b430ae95d172f546bad4ab4f3123641b35010659cb942。
 - Verification scope: 1.2.164自动回归、冻结包核验与隔离模拟器。2026-11-16正式构建、验签和OPPO覆盖保留原执行日期，15个媒体文件/身份/设置保持，私有Room全表及真实公网下载未验收。
 - Status: Active；Verified by: Codex。
 
 ## Current
 
-- 2026-12-03：1.2.164准备GitHub正式发布，源码与冻结包一致，Debug/Release各516项及Lint通过。隔离API35正常读取/下载/历史路径将无发布日期样本保存为a.mp4，回读字节一致，README更新三张当前截图。[发布记录](verification/2026-12-03-release-164.md)。
+- 2026-12-03：1.2.164已GitHub正式发布为latest，仅一个APK附件，公开回拉字节与摘要匹配，源码与冻结包一致，Debug/Release各516项及Lint通过。隔离API35正常读取/下载/历史路径将无发布日期样本保存为a.mp4，回读字节一致，README更新三张当前截图。[发布记录](verification/2026-12-03-release-164.md)。
 
-- 2026-11-16：下载 1.2.164 在发布日期缺失或无效时直接按标题命名，兼容旧路径恢复。Debug/Release 各 516 项 JVM、Lint、正式构建与验签通过（依赖校验 lenient）。已同签名覆盖 OPPO，版本、回读字节、安装来源、数据身份、15 个媒体文件及无障碍设置通过。真实下载待验收，[核验记录](verification/2026-11-16-output-publish-date.md)。
+- 2026-11-16：下载 1.2.164 在发布日期缺失或无效时直接按标题命名，兼容旧路径恢复。Debug/Release 各 516 项 JVM、Lint、正式构建与验签通过（依赖校验 lenient）。已同签名覆盖 OPPO，版本、回读字节、安装来源、数据身份、15 个媒体文件及无障碍设置通过。隔离本地样本下载通过，真实公网待验收，[核验记录](verification/2026-11-16-output-publish-date.md)。
 
 - 2026-11-04：同一163冻结包经真实文件管理器覆盖，单应用installer清空完成；15条媒体投影/对应文件SHA与安装身份/无障碍设置保持，私有Room全表UNKNOWN。[本轮记录](verification/2026-11-04-install-source-remedy.md)。合同已固化，临时文件清理并释放写权；两应用已由用户开启置顶并只读核对Bound、来源和下载15/转写57文件摘要；用户明确稍后重启，真实重启保持DEFERRED_BY_USER。
 
@@ -135,12 +135,12 @@
 
 ## Sync & Safety
 
-- Git working tree: 163相关源码/测试/合同/验证及预览已提交推送；本次收尾只补交付文档。原无关SDD删除保持未提交，不做reset/clean/stash。旧包保全以10月25日事故及11月1日八件副本核验为准，原缺七版仍未恢复。
-- Remote sync: 2026-11-01生产提交0bd6a6de7dbea91d81c659b448878a864f4ecf37及v1.2.163标签已推送，正式Release/latest及公开APK/README预览回读通过；随后仅补交付状态文档，标签不移动。
-- 主手机163已按10月29日明确授权保数据覆盖并回拉校验通过，主User0四项指纹及15条媒体投影保持；未自动启动或操作业务。专用AVD合成媒体与正常UI测试设置回调后恢复原值，无数据库或媒体库注入。Rollback point: UNKNOWN，旧Release不等于允许降级用户数据。
+- Sync checked at: 2026-12-03 +08:00。1.2.164生产提交`ddfb56808a4a4ba22f7e320fc8b7f6ba14150c47`及注释标签v1.2.164已推送main。正式Release为latest，仅一个APK附件，公开回拉逐字节通过，README及三张预览图远端回读通过。云端check-run数量0。
+- Git working tree: 164源码/测试/合同/冻结身份/截图已提交推送，本次收尾同步交付文档。原无关SDD删除保持未提交。旧七版缺包仍保留原记录。
+- 本轮独立模拟器/AVD、端口映射和自建服务已精确清理。11月16日OPPO164保数据覆盖记录保持原日期，私有Room全表UNKNOWN。Rollback point: UNKNOWN。
 
 ## Next
 
-1. 163候选已冻结，主手机163正式保数据覆盖完成，用户手动开启无障碍置顶后验收ColorOS效果；实际视觉/业务由用户验收，后续安装按交付合同执行授权、主User0、同签名及来源处理门禁；163已按本轮授权完成GitHub正式发布，冻结包不重建。
-2. 真实主手机任务由用户验收，不自动重试下载。
-3. 按具体红灯推进限时日常、其他媒体及既有验证缺口。
+1. v1.2.164已正式发布，按新的具体反馈继续。
+2. 实际公网下载与ColorOS长期后台按对应用户场景验收。
+3. 既有来源、媒体和历史缺包缺口按具体证据处理。

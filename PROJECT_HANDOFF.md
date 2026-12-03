@@ -14,4 +14,4 @@
 
 2026-11-16：修复下载文件名的“未知日期”占位，兼容旧文件路径及分段；参见[验证记录](docs/verification/2026-11-16-output-publish-date.md)。正式签名 1.2.164 (10364) 已按用户授权保数据覆盖 OPPO。APK 精确回读、来源、数据身份、15 个媒体文件及无障碍设置通过，临时文件已清理。冻结 APK 在 `.artifacts/frozen-apks/`，回执在 `.artifacts/output-date-20261116/overlay-164/`。未发布，真实下载验收待运行。转写现装 0.14.26 精确 APK 已带有历史标题的显示层处理，本次未改转写项目。
 
-2026-12-03：1.2.164正式交付进行中。复核原冻结包与493生产文件一致，Debug/Release各516项及Lint通过，Release首次292ms耗时失败及复测经过已留证。独立模拟器真实下载缺日期样本为a.mp4、源字节一致，README三张当前截图已更新，详见[发布记录](docs/verification/2026-12-03-release-164.md)。
+2026-12-03：1.2.164已完成GitHub正式发布，latest仅一个APK附件，公开回拉字节一致，生产提交`ddfb56808a4a4ba22f7e320fc8b7f6ba14150c47`及注释标签均已推送。复核原冻结包与493生产文件一致，Debug/Release各516项及Lint通过，Release首次292ms耗时失败及复测经过已留证。独立模拟器真实下载缺日期样本为a.mp4、源字节一致，README三张当前截图已更新，详见[发布记录](docs/verification/2026-12-03-release-164.md)。
